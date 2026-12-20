@@ -54,3 +54,17 @@ Abaixo, seguem links bem bacanas, sobre tópicos mencionados durante a aula:
 
 
 
+
+## Evolução implementada neste fork
+
+Além dos testes de criação, listagem, consulta por nome, exclusão e incremento de estoque, foi implementada a funcionalidade de **decremento de estoque** seguindo TDD:
+
+* `BeerService.decrement(id, quantity)`: verifica se a cerveja existe, subtrai a quantidade informada e salva o novo estoque apenas se o resultado não ficar negativo. Caso contrário, lança `BeerStockExceededException`. Se o id não existir, lança `BeerNotFoundException`.
+* `PATCH /api/v1/beers/{id}/decrement`: endpoint que recebe um `QuantityDTO` e delega o decremento para o service.
+* Testes unitários de decremento no `BeerServiceTest` e no `BeerControllerTest`, além dos testes de erro do incremento (estoque acima do máximo e id inválido).
+
+Para executar a suíte de testes:
+
+```shell script
+mvn clean test
+```
